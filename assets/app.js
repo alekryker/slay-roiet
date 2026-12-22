@@ -13,7 +13,7 @@ if (S.phone) { const c = $("call"); c.href = "tel:" + S.phone.replace(/[^\d+]/g,
 // โหมดมืดและสว่าง จำไว้ในเครื่อง
 const root = document.documentElement;
 const themed = () => {
-  const lit = root.dataset.theme === "light"; $("theme").firstElementChild.className = lit ? "fi-rr-moon" : "fi-rr-sun";
+  const lit = root.dataset.theme === "light"; $("theme").firstElementChild.className = lit ? "i-moon" : "i-sun";
   $("theme").setAttribute("aria-label", lit ? "เปลี่ยนเป็นโหมดมืด" : "เปลี่ยนเป็นโหมดสว่าง"); document.querySelector("meta[name=theme-color]").content = lit ? "#e7e1d0" : "#0f0b0c";
 };
 $("theme").onclick = () => { const lit = root.dataset.theme !== "light"; if (lit) root.dataset.theme = "light"; else delete root.dataset.theme; try { localStorage.setItem("slay-theme", lit ? "light" : "dark"); } catch {} themed(); };
@@ -45,7 +45,7 @@ const openTab = i => {
       const li = el("li", out ? "out" : "");
       if (pics) {
         const box = el("div", "pic");
-        if (img) { const im = el("img"); im.src = `assets/menu/${img}.webp`; im.alt = ""; box.append(im); } else box.append(icon(/เหยือก/.test(n) ? "fi-rr-jug" : "fi-rr-bottle"));
+        if (img) { const im = el("img"); im.src = `assets/menu/${img}.webp`; im.alt = ""; box.append(im); } else box.append(icon(/เหยือก/.test(n) ? "i-jug" : "i-bottle"));
         li.append(box);
       }
       li.append(el("span", "", n), el("b", "", out || p.toLocaleString("en-US"))); ul.append(li);
@@ -114,7 +114,7 @@ try { const v = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(v)) min
 function saveMine() { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch {} listMine(); }
 function listMine() {
   const up = mine.filter(b => b.date >= plus(iso(bkk()), -1)); $("mine").hidden = !up.length;
-  $("myBookings").replaceChildren(...up.map(b => { const r = el("div", "item"), x = el("button"); x.type = "button"; x.append(icon("fi-rr-trash")); x.setAttribute("aria-label", `ลบโต๊ะ ${b.id} ออกจากรายการในเครื่องนี้`); x.onclick = () => { mine = mine.filter(m => m !== b); saveMine(); }; r.append(el("span", "", `โต๊ะ ${b.id} ${fmt(b.date, { weekday: "short", day: "numeric", month: "short" })} ${b.people}\u00a0คน`), x); return r; }));
+  $("myBookings").replaceChildren(...up.map(b => { const r = el("div", "item"), x = el("button"); x.type = "button"; x.append(icon("i-trash")); x.setAttribute("aria-label", `ลบโต๊ะ ${b.id} ออกจากรายการในเครื่องนี้`); x.onclick = () => { mine = mine.filter(m => m !== b); saveMine(); }; r.append(el("span", "", `โต๊ะ ${b.id} ${fmt(b.date, { weekday: "short", day: "numeric", month: "short" })} ${b.people}\u00a0คน`), x); return r; }));
 }
 async function copy() {
   let ok = false; try { await navigator.clipboard.writeText($("msg").textContent); ok = true; } catch {}

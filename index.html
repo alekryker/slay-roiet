@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alekryker.github.io/slay-roiet/">
 <meta property="og:title" content="SLAY ROIET">
-<meta property="og:description" content="ร้อยเอ็ดยังไม่นอน เลือกโต๊ะจากผังร้านได้เลย 20+">
+<meta property="og:description" content="HIPHOP • R&amp;B • POP • OPENFORMAT เลือกโต๊ะจากผังร้านได้เลย 20+">
 <meta property="og:image" content="https://alekryker.github.io/slay-roiet/assets/img/share.jpg">
 <meta property="og:locale" content="th_TH">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,9 +38,14 @@
     <svg id="scene" viewBox="0 0 1600 1251.2" aria-hidden="true"></svg>
   </div>
   <div class="hero-text">
-    <div><h1>ร้อยเอ็ดยังไม่นอน</h1><p data-t="tagline"></p></div>
-    <a class="btn" href="#booking">เลือกโต๊ะ</a>
+    <div><h1>SLAYROIET</h1><p data-t="music"></p></div>
+    <a class="btn red" href="#booking">เลือกโต๊ะ<i class="i-arrow" aria-hidden="true"></i></a>
   </div>
+</section>
+
+<section class="strip" aria-label="ข้อมูลร้านโดยย่อ">
+  <p><i class="i-clock" aria-hidden="true"></i><span data-t="hours"></span></p>
+  <p class="age">อายุ 20+</p>
 </section>
 
 <section id="booking" class="band">
@@ -49,7 +54,7 @@
   <div class="book">
     <div class="floor">
       <div class="map-scroll" id="mapScroll" tabindex="0" role="group" aria-label="ผังร้าน เลื่อนดูได้"><div class="map" id="map"><svg id="plan" viewBox="50 95 1140 1100" aria-hidden="true"></svg></div></div>
-      <div class="zoom"><button id="zoomOut" type="button" aria-label="ลดขนาดผัง"><i class="fi-rr-minus" aria-hidden="true"></i></button><button id="zoomIn" type="button" aria-label="ขยายผัง"><i class="fi-rr-plus" aria-hidden="true"></i></button></div>
+      <div class="zoom"><button id="zoomOut" type="button" aria-label="ลดขนาดผัง"><i class="i-minus" aria-hidden="true"></i></button><button id="zoomIn" type="button" aria-label="ขยายผัง"><i class="i-plus" aria-hidden="true"></i></button></div>
     </div>
     <form id="bookingForm" novalidate>
       <div class="sum"><strong id="selectedTable" aria-live="polite"></strong><p><span id="tNight"></span><br><small id="tHold"></small></p></div>
@@ -59,7 +64,7 @@
         <fieldset><legend>มากี่คน</legend><div class="people" id="people"></div></fieldset>
         <label class="check" for="ageCheck"><input id="ageCheck" type="checkbox">ทุกคนในโต๊ะอายุ 20 ปีขึ้นไป</label>
         <p id="bookingErr" class="err" role="alert"></p>
-        <button class="btn" type="submit"><i class="fi-brands-line" aria-hidden="true"></i>จองผ่าน LINE</button>
+        <button class="btn" type="submit"><i class="i-line" aria-hidden="true"></i>จองผ่าน LINE</button>
         <p class="note">โต๊ะเป็นของคุณเมื่อร้านตอบยืนยันใน LINE พกบัตรประชาชนตัวจริงมาด้วย</p>
         <div id="done" hidden tabindex="-1">
           <p id="doneText"></p>
@@ -73,7 +78,7 @@
 </section>
 
 <section id="menu" class="band paper">
-  <div class="head"><h2>เมนู</h2><p>ราคาเป็นบาท</p></div>
+  <div class="shotband"><img src="assets/img/bar.webp" srcset="assets/img/bar-900.webp 900w, assets/img/bar.webp 1800w" sizes="100vw" width="1800" height="840" loading="lazy" alt="ภาพสามมิติเคาน์เตอร์บาร์และชั้นขวดเรืองแสง"><h2>เมนู</h2></div>
   <div class="tabs" id="tabs" role="tablist" aria-label="หมวดเมนู"></div>
   <div class="list" id="menuList" role="tabpanel" tabindex="0"></div>
   <div id="menuGrid" class="posters"></div>
@@ -86,16 +91,17 @@
 <section id="rewards" class="band" hidden><div class="head"><h2>รางวัลสมาชิก</h2></div><div id="rewardList"></div></section>
 
 <section id="contact" class="band">
+  <div class="shotband"><img src="assets/img/dj.webp" srcset="assets/img/dj-900.webp 900w, assets/img/dj.webp 1800w" sizes="100vw" width="1800" height="840" loading="lazy" alt="ภาพสามมิติบูธดีเจหน้าป้ายไฟ SLAY"></div>
   <div class="contact">
-    <div><h2 data-t="address"></h2><p><span data-t="hours"></span><br><span data-t="music"></span></p></div>
-    <div class="links"><a data-l="map">Google Maps</a><a data-l="line">LINE</a><a data-l="instagram">Instagram</a><a data-l="facebook">Facebook</a><a data-l="tiktok">TikTok</a><a id="call" hidden></a></div>
+    <div><h2 data-t="address"></h2><p><span data-t="hours"></span></p></div>
+    <div class="links"><a data-l="map"><b class="ic"><i class="i-pin" aria-hidden="true"></i></b><span>Google Maps</span></a><a data-l="line"><b class="ic"><i class="i-line" aria-hidden="true"></i></b><span>LINE</span></a><a data-l="instagram"><b class="ic"><i class="i-instagram" aria-hidden="true"></i></b><span>Instagram</span></a><a data-l="facebook"><b class="ic"><i class="i-facebook" aria-hidden="true"></i></b><span>Facebook</span></a><a data-l="tiktok"><b class="ic"><i class="i-tiktok" aria-hidden="true"></i></b><span>TikTok</span></a><a id="call" hidden></a></div>
   </div>
 </section>
 </main>
 
 <footer>
   <p>การดื่มเครื่องดื่มแอลกอฮอล์มีผลเสียต่อสุขภาพ ห้ามจำหน่ายให้ผู้มีอายุต่ำกว่า 20 ปี ดื่มแล้วไม่ขับ</p>
-  <p>© 2026 SLAY ROIET · ไอคอนโดย <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener">UIcons จาก Flaticon</a></p>
+  <p>© 2026 SLAY ROIET</p>
 </footer>
 <dialog id="photoDialog" aria-label="รูปขยาย"><img id="lightboxImg" alt=""><button class="btn" id="closePhoto">ปิด</button></dialog>
 <dialog id="gate" aria-labelledby="gateT">

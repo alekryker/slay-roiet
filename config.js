@@ -1,8 +1,7 @@
 /* ข้อมูลร้าน SLAY ROIET: แก้ที่นี่ หน้าเว็บเปลี่ยนตามทั้งหมด
    รูปภาพไม่ต้องแก้ไฟล์นี้ อัปโหลดเข้าโฟลเดอร์ photos/ ได้เลย (ดู README) */
 window.SHOP = {
-  tagline: "เปิดสามทุ่ม เลือกโต๊ะของคุณไว้ก่อน",
-  music: "Hip-hop / R&B / Pop / Open format",
+  music: "HIPHOP • R&B • POP • OPENFORMAT",
   hours: "21:00 น. จนดึก",
   phone: "",                       // ใส่แล้วจะมีปุ่มโทร เช่น "0812345678"
 
@@ -26,7 +25,7 @@ window.SHOP = {
   // เมนู: [ชื่อ, ราคา, รูป, "หมด"]
   // รูปคือชื่อไฟล์ใน assets/menu ไม่ต้องใส่ .webp ถ้าไม่มีรูปใส่ ""  ถ้าของหมดเติม "หมด" ต่อท้าย
   menu: [
-    { tab: "สุรา", groups: [
+    { tab: "เหล้า", groups: [
       { name: "Tequila", items: [["Clase Azul Reposado", 20000, "clase"], ["Eight Reserve", 20000, "eight", "หมด"]] },
       { name: "Cognac",  items: [["Martell VSOP", 3800, "martell"], ["Hennessy VSOP", 3800, "hennessyvsop"], ["Hennessy VS", 2500, "hennessyvs"]] },
       { name: "Vodka",   items: [["Kulov Vodka 1 L", 1400, "kulov"], ["Absolut Vodka", 1500, "absolut"]] },

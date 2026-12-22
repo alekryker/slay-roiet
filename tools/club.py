@@ -4,6 +4,7 @@ import bpy,math,re,json,random,sys
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as w2c
 W,H,SPP,OUT=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
+VIEW=sys.argv[5] if len(sys.argv)>5 else ''  # ใส่ bar หรือ dj ต่อท้ายคำสั่ง ได้ภาพมุมใกล้
 random.seed(4)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene;col=sc.collection
@@ -137,6 +138,7 @@ def limb(a,b,r,m):
     c=tube([a,(Vector(a)+Vector(b))/2,b],r,m);c.data.use_fill_caps=True
     for q in(a,b):lathe([(r*math.sin(t*math.pi/6)+.0001,-r*math.cos(t*math.pi/6)) for t in range(7)],q,m,12)
 def person(x,y,z,face,arms,cl,sit=False):
+    if VIEW:return
     b=V(x,y,z);f=Vector((math.cos(face),math.sin(face),0));s=Vector((-f.y,f.x,0));up=Vector((0,0,1));leg=random.choice([cloth[1],cloth[4],cloth[5]]);sk=random.choice(skin)
     st=random.uniform(-.05,.05)
     for q in(-1,1):
@@ -148,7 +150,7 @@ def person(x,y,z,face,arms,cl,sit=False):
     for q,(e1,e2) in zip((-1,1),arms):
         sh=b+s*q*.17+up*1.25;el=sh+s*q*.13+f*.1+up*e1;ha=el+f*.12+s*q*-.02+up*e2;limb(sh,el,.043,cl);limb(el,ha,.036,sk)
 person(345,675,.3,0,((-.12,.08),(.2,.24)),cloth[1])
-o=tube([V(345,675,.3)+Vector((0,.12*math.cos(t),1.54+.15*math.sin(t))) for t in [i*math.pi/14 for i in range(15)]],.016,ledw)
+if not VIEW:o=tube([V(345,675,.3)+Vector((0,.12*math.cos(t),1.54+.15*math.sin(t))) for t in [i*math.pi/14 for i in range(15)]],.016,ledw)
 dn=[(655,470),(700,560),(652,650),(712,690),(668,745),(655,860),(715,850),(640,955),(705,985),(655,380),(712,420),(600,1000),(735,780)]
 for i,(x,y) in enumerate(dn):
     person(x+random.uniform(-6,6),y,0.03,math.pi+random.uniform(-.7,.7),random.choice([((.2,.25),(.2,.25)),((-.15,.12),(.2,.26)),((-.18,-.05),(-.12,.1)),((.18,.24),(-.15,.05))]),cloth[i%7])
@@ -211,16 +213,21 @@ def beam(src,dst,r,c,e):
     hd=lathe([(.1,-.16),(.1,.1),(.06,.14)],src,black,20);hd.rotation_euler=ob.rotation_euler
 for (sx,sy),(dx,dy),r,c,e in [((270,675),(560,330),.6,'#ff5a3a',1.6),((330,675),(640,400),.55,'#ffc27a',1.5),((450,675),(700,560),.5,'#ff4632',1.7),((570,675),(690,820),.5,'#ffb060',1.5),((510,675),(620,1000),.6,'#ff5038',1.6),((390,675),(470,1080),.65,'#ffc88a',1.3)]:beam(V(sx,sy,zt-.08),V(dx,dy,0),r,c,e)
 # แสงรวม
-light('AREA',V(420,675,3.3),230,'#ff5a3c',3.5,V(420,675,0));light('AREA',V(1700,1500,8),3000,'#ffc8a8',7,V(600,620,0));light('AREA',V(1500,-200,8),1500,'#a878ff',5,V(700,600,0));light('AREA',V(120,660,2.3),70,'#ff7a50',3,V(0,660,2.2))
+light('AREA',V(420,675,3.3),230,'#ff5a3c',3.5,V(420,675,0));light('AREA',V(1700,1500,8),400 if VIEW else 3000,'#ffc8a8',7,V(600,620,0));light('AREA',V(1500,-200,8),500 if VIEW else 1500,'#a878ff',5,V(700,600,0));light('AREA',V(120,660,2.3),70,'#ff7a50',3,V(0,660,2.2))
 w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=hexc('#5a2430');w.node_tree.nodes['Background'].inputs[1].default_value=.8
 cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);col.objects.link(co);sc.camera=co;tg=V(640,640,.35);el=math.radians(36);D=34;az=math.radians(-45)
 co.location=tg+Vector((D*math.cos(el)*math.cos(az),D*math.cos(el)*math.sin(az),D*math.sin(el)));co.rotation_euler=(tg-co.location).to_track_quat('-Z','Y').to_euler();cam.angle=math.radians(33);cam.clip_end=200
+if VIEW:
+    a,b,f=dict(bar=((987,600,1.8),(987,20,1.7),47),dj=((960,780,2.75),(200,655,1.6),50))[VIEW]
+    co.location=V(*a);co.rotation_euler=(V(*b)-V(*a)).to_track_quat('-Z','Y').to_euler();cam.angle=math.radians(f)
+    o=box(-400,-400,2000,2000,3.78,3.9,slab);o.visible_shadow=o.visible_diffuse=o.visible_glossy=o.visible_transmission=False
 r=sc.render;r.engine='CYCLES';r.resolution_x=W;r.resolution_y=H;r.film_transparent=True;r.filepath=OUT;r.image_settings.file_format='PNG';r.image_settings.color_mode='RGBA';r.image_settings.color_depth='16'
 cy=sc.cycles;cy.device='CPU';cy.samples=SPP;cy.use_adaptive_sampling=True;cy.adaptive_threshold=.02;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.max_bounces=7;cy.transparent_max_bounces=24;cy.sample_clamp_indirect=4;cy.caustics_reflective=False;cy.caustics_refractive=False
-sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.55
+sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=-.35 if VIEW else .55
 bpy.context.view_layer.update();J={}
 for i,(q,rr) in info.items():
     f=lambda v:(w2c(sc,co,v).x*1600,(1-w2c(sc,co,v).y)*1600*H/W)
     c0=f(q);e=[f(q+Vector((rr*math.cos(a),rr*math.sin(a),0))) for a in [k*math.pi/12 for k in range(24)]]
     J[i]=[round(c0[0],1),round(c0[1],1),round((max(p[0] for p in e)-min(p[0] for p in e))/2,1),round((max(p[1] for p in e)-min(p[1] for p in e))/2,1)]
-json.dump(J,open(OUT+'.json','w'));bpy.ops.render.render(write_still=True)
+if not VIEW:json.dump(J,open(OUT+'.json','w'))
+bpy.ops.render.render(write_still=True)
