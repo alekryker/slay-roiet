@@ -48,7 +48,7 @@ const openTab = i => {
         if (img) { const im = el("img"); im.src = `assets/menu/${img}.webp`; im.alt = ""; box.append(im); } else box.append(icon(/เหยือก/.test(n) ? "i-jug" : "i-bottle"));
         li.append(box);
       }
-      li.append(el("span", "", n), el("b", "", out || p.toLocaleString("en-US"))); ul.append(li);
+      li.append(el("span", "", n.replace(/ (\d+) (ml|L)$/, " $1\u00a0$2")), el("b", "", out || p.toLocaleString("en-US"))); ul.append(li);
     }
     return d;
   }));
