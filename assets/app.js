@@ -154,12 +154,4 @@ if (S.rewards.show) { $("rewards").hidden = false; for (const r of S.rewards.ite
 nights(); live(); paint(); listMine();
 setInterval(() => { live(); if (built !== firstNight()) { nights(); paint(); } }, 30000);
 
-// ยืนยันอายุ จำไว้จนปิดแท็บ
-const gate = $("gate"); let passed = false; try { passed = sessionStorage.getItem("slay-20") === "1"; } catch {}
-if (!passed) { gate.showModal(); document.body.style.overflow = "hidden"; }
-gate.addEventListener("cancel", e => e.preventDefault());
-gate.addEventListener("close", () => { if (!passed) gate.showModal(); });
-$("gateYes").onclick = () => { passed = true; try { sessionStorage.setItem("slay-20", "1"); } catch {} document.body.style.overflow = ""; gate.close(); };
-$("gateNo").onclick = () => { $("gateAsk").hidden = true; $("gateStop").hidden = false; $("gateStop").focus(); };
-$("gateBack").onclick = () => { $("gateStop").hidden = true; $("gateAsk").hidden = false; $("gateYes").focus(); };
 }
