@@ -73,7 +73,7 @@ function nights() {
   if (built === firstNight()) return; built = firstNight(); if (night < built) night = built;
   $("nights").replaceChildren();
   for (let d = built; d <= lastNight(); d = plus(d, 1)) {
-    const b = el("button"), today = d === iso(bkk()); b.type = "button"; b.dataset.d = d;
+    const b = el("button", [5, 6].includes(dow(d)) ? "we" : ""), today = d === iso(bkk()); b.type = "button"; b.dataset.d = d;
     b.append(el("span", "", today ? "คืนนี้" : fmt(d, { weekday: "short" })), el("b", "", String(+d.slice(8))), el("span", "", +d.slice(8) === 1 || d === built ? fmt(d, { month: "short" }) : "\u00a0"));
     b.setAttribute("aria-label", thaiDate(d)); b.onclick = () => { night = d; $("done").hidden = true; $("bookingErr").textContent = ""; paint(); }; $("nights").append(b);
   }
@@ -88,7 +88,7 @@ const btns = [];
 const pick = id => { picked = id; $("bookingErr").textContent = ""; $("done").hidden = true; paint(); };
 for (const t of F.tables) {
   const off = B.closedTables.includes(t.id), b = el("button", t.zone, t.id); b.type = "button"; b.disabled = off;
-  b.style.left = (t.x - 50) / 11.4 + "%"; b.style.top = (t.y - 95) / 11 + "%"; b.setAttribute("aria-label", "โต๊ะ " + t.id + (off ? " ไม่เปิดจอง" : ""));
+  b.style.left = (t.x - 40) / 11.6 + "%"; b.style.top = (t.y - 80) / 11.3 + "%"; b.setAttribute("aria-label", "โต๊ะ " + t.id + (off ? " ไม่เปิดจอง" : ""));
   b.onclick = () => pick(t.id); btns.push(b); $("map").append(b);
 }
 for (let i = 1; i <= B.maxPeople; i++) {
