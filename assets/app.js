@@ -56,6 +56,8 @@ const openTab = i => {
 S.menu.forEach((m, i) => { const b = el("button", "", m.tab); b.type = "button"; b.id = "tab" + i; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "menuList"); b.onclick = () => openTab(i); $("tabs").append(b); });
 $("tabs").onkeydown = e => { const n = S.menu.length, i = [...$("tabs").children].indexOf(e.target), k = { ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key]; if (k == null) return; openTab((k + n) % n); $("tabs").children[(k + n) % n].focus(); };
 openTab(0);
+// โหลดรูปขวดแท็บอื่นรอไว้ กดแล้วขึ้นทันที
+addEventListener("load", () => { for (const m of S.menu) for (const g of m.groups) for (const i of g.items) if (i[2]) new Image().src = `assets/menu/${i[2]}.webp`; });
 
 // วันที่ตามเวลาไทย
 const bkk = () => new Date(Date.now() + 7 * 36e5), iso = d => d.toISOString().slice(0, 10), hm = () => bkk().toISOString().slice(11, 16);
