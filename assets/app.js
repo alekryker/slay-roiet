@@ -40,8 +40,17 @@ const openTab = i => {
   [...$("tabs").children].forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; });
   $("menuList").setAttribute("aria-labelledby", "tab" + i);
   $("menuList").replaceChildren(...S.menu[i].groups.map(g => {
-    const d = el("div", "group"), ul = el("ul"); d.append(el("h3", "", g.name), ul);
-    for (const [n, p, out] of g.items) { const li = el("li", out ? "out" : ""); li.append(el("span", "", n), el("b", "", out || p.toLocaleString("en-US"))); ul.append(li); }
+    const pics = g.items.some(i => i[2]), d = el("div", pics ? "group shelf" : "group"), ul = el("ul"); d.append(el("h3", "", g.name), ul);
+    const n = g.items.length; d.style.setProperty("--n", n); d.style.setProperty("--c", n <= 4 ? n : n % 4 === 0 ? 4 : 3);
+    for (const [n, p, img, out] of g.items) {
+      const li = el("li", out ? "out" : "");
+      if (pics) {
+        const box = el("div", "pic");
+        if (img) { const im = el("img"); im.src = `assets/menu/${img}.webp`; im.alt = ""; box.append(im); } else box.append(icon(/เหยือก/.test(n) ? "fi-rr-jug" : "fi-rr-bottle"));
+        li.append(box);
+      }
+      li.append(el("span", "", n), el("b", "", out || p.toLocaleString("en-US"))); ul.append(li);
+    }
     return d;
   }));
 };

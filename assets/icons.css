@@ -16,6 +16,8 @@
 .fi-rr-music-alt::before{content:"\f994"}
 .fi-rr-trash::before{content:"\fe17"}
 .fi-rr-user::before{content:"\fea0"}
+.fi-rr-jug::before{content:"\f83f"}
+.fi-rr-bottle::before{content:"\f29f"}
 @font-face{font-family:uicons-brands;src:url(fonts/uicons-brands.woff2) format("woff2");font-display:block}
 [class*="fi-brands-"]::before{font-family:uicons-brands}
 .fi-brands-line::before{content:"\f17a"}
