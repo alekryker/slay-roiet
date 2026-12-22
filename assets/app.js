@@ -10,26 +10,16 @@ document.querySelectorAll("[data-t]").forEach(e => e.textContent = S[e.dataset.t
 document.querySelectorAll("[data-l]").forEach(e => { const u = S[e.dataset.l]; if (!u) { e.hidden = true; return; } e.href = u; e.target = "_blank"; e.rel = "noopener"; });
 if (S.phone) { const c = $("call"); c.href = "tel:" + S.phone.replace(/[^\d+]/g, ""); c.textContent = "โทร " + S.phone; c.hidden = false; }
 
-// เมนูมือถือ และแถบล่างที่หลบเมื่อถึงส่วนจอง
-const nav = $("nav"), toggle = $("navToggle");
-const menu = o => { nav.classList.toggle("open", o); toggle.setAttribute("aria-expanded", o); toggle.firstElementChild.className = o ? "fi-rr-cross" : "fi-rr-menu-burger"; };
-toggle.onclick = () => menu(!nav.classList.contains("open"));
-nav.onclick = e => { if (e.target.closest("a")) menu(false); };
-addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { menu(false); toggle.focus(); } });
-const dockWatch = new IntersectionObserver(([e]) => $("dock").classList.toggle("away", e.isIntersecting)); dockWatch.observe($("booking"));
-
-// รูปจากโฟลเดอร์ photos/ ส่วนไหนยังไม่มีรูปจะซ่อนไว้ และชวนไปดู Instagram แทน
+// รูปจากโฟลเดอร์ photos/ ส่วนไหนยังไม่มีรูปจะซ่อนไว้
 const shots = g => (window.PHOTOS || []).filter(p => p.startsWith(`/photos/${g}/`) && /\.(jpe?g|png|webp|avif|gif)$/i.test(p)).map(p => p.slice(1).split("/").map(encodeURIComponent).join("/"));
-const missing = [];
-for (const [g, alt, th] of [["events", "โปสเตอร์กิจกรรม", "โปสเตอร์งาน"], ["menu", "เมนูหน้า", "เมนู"], ["gallery", "บรรยากาศร้าน", "ภาพร้าน"]]) {
+for (const [g, alt] of [["events", "โปสเตอร์กิจกรรม"], ["menu", "เมนูหน้า"], ["gallery", "บรรยากาศร้าน"]]) {
   const list = g === "events" ? shots(g).reverse() : shots(g);
-  if (!list.length) { if (g === "menu") continue; missing.push(th); document.querySelectorAll(`[data-photo=${g}]`).forEach(e => e.hidden = true); continue; }
+  if (!list.length) { document.querySelectorAll(`[data-photo=${g}]`).forEach(e => e.hidden = true); continue; }
   list.forEach((src, i) => {
     const b = el("button", "shot"), im = el("img"); b.type = "button"; im.loading = "lazy"; im.src = src; im.alt = `${alt} ${i + 1}`; b.append(im);
     b.onclick = () => { $("lightboxImg").src = src; $("lightboxImg").alt = im.alt; $("photoDialog").showModal(); }; $(g + "Grid").append(b);
   });
 }
-if (missing.length && S.instagram) { $("follow").hidden = false; $("followText").textContent = `${missing.join(" ")} อัปเดตที่นั่นก่อนเสมอ`; }
 const hero = shots("hero")[0];
 if (hero) { $("heroPhoto").src = hero; $("heroPhoto").hidden = false; $("home").classList.add("has-photo"); }
 $("closePhoto").onclick = () => $("photoDialog").close();
@@ -72,14 +62,14 @@ function nights() {
   if (built === firstNight()) return; built = firstNight(); if (night < built) night = built;
   $("nights").replaceChildren();
   for (let d = built; d <= lastNight(); d = plus(d, 1)) {
-    const b = el("button", [5, 6].includes(dow(d)) ? "we" : ""), today = d === iso(bkk()); b.type = "button"; b.dataset.d = d;
-    b.append(el("span", "", today ? "คืนนี้" : fmt(d, { weekday: "short" })), el("b", "", String(+d.slice(8))), el("span", "", fmt(d, { month: "short" })));
+    const b = el("button"), today = d === iso(bkk()); b.type = "button"; b.dataset.d = d;
+    b.append(el("span", "", today ? "คืนนี้" : fmt(d, { weekday: "short" })), el("b", "", String(+d.slice(8))), el("span", "", +d.slice(8) === 1 || d === built ? fmt(d, { month: "short" }) : "\u00a0"));
     b.setAttribute("aria-label", thaiDate(d)); b.onclick = () => { night = d; $("done").hidden = true; $("bookingErr").textContent = ""; paint(); }; $("nights").append(b);
   }
 }
 function live() {
   const left = toMin(B.closeAt) - (bkk().getUTCHours() * 60 + bkk().getUTCMinutes()), h = Math.floor(left / 60), m = left % 60;
-  $("live").textContent = left > 0 ? `คืนนี้ยังจองได้ อีก ${h ? h + " ชม. " : ""}${m ? m + " นาที" : ""}`.trim() : "ปิดรับจองคืนนี้แล้ว จองคืนถัดไปได้เลย";
+  $("live").textContent = left > 0 ? `ปิดรับจองคืนนี้ใน ${h ? h + " ชม. " : ""}${m ? m + " นาที" : ""}`.trim() : "ปิดรับจองคืนนี้แล้ว จองคืนถัดไปได้เลย";
 }
 
 // โต๊ะบนผังและในภาพหน้าแรก
@@ -98,12 +88,9 @@ for (let i = 1; i <= B.maxPeople; i++) {
 function paint() {
   btns.forEach(b => b.setAttribute("aria-pressed", b.textContent === picked)); tbs.forEach(g => g.classList.toggle("on", g.dataset.id === picked));
   [...$("nights").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.d === night));
-  $("selectedTable").textContent = picked || "?";
+  $("selectedTable").textContent = picked || "เลือกโต๊ะ";
   const hold = holdOf(night), name = fmt(night, { weekday: "long", day: "numeric", month: "long" });
-  $("tNight").textContent = name; $("tHold").textContent = `มารับโต๊ะก่อน ${hold} น. โต๊ะละไม่เกิน\u00a0${B.maxPeople}\u00a0คน`;
-  $("nightFor").textContent = `เวลาของ${name}`;
-  const st = [[S.openAt, "ร้านเปิด"], [B.closeAt, "ปิดรับจอง"], [hold, "มารับโต๊ะก่อนเวลานี้"]], end = toMin(st[2][0]) + 60, span = end - toMin(st[0][0]);
-  $("line").replaceChildren(...st.map(([t, x], i) => { const li = el("li"); li.style.width = Math.max(24, ((i < 2 ? toMin(st[i + 1][0]) : end) - toMin(t)) / span * 100) + "%"; li.append(el("b", "", t), el("span", "", x)); return li; }));
+  $("tNight").textContent = name; $("tHold").textContent = `มาถึงก่อน ${hold} น.`;
 }
 
 // ซูมผัง เริ่มที่เห็นทั้งร้านพอดีจอ
