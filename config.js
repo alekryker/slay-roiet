@@ -4,6 +4,7 @@ window.SHOP = {
   tagline: "เหมือนทองหล่อมาอยู่ร้อยเอ็ด",
   music: "Hip-hop / R&B / Pop / Open format",
   hours: "21:00 น. จนดึก",
+  openAt: "21:00",
   phone: "",                       // ใส่แล้วจะมีปุ่มโทร เช่น "0812345678"
 
   line: "https://lin.ee/nn11fpK",
