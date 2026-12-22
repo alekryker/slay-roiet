@@ -49,7 +49,7 @@
 <section id="menu" class="page wrapper"><div class="page-head"><h1>Menu.</h1><p>แตะภาพเพื่อดูแบบเต็มหน้าจอ</p></div><div id="menuGrid" class="menu-grid"></div></section>
 
 <section id="booking" class="page wrapper">
-  <div class="page-head"><h1>Your night.<br>Your table.</h1><p>เลือกคืนและโต๊ะที่อยากได้ แล้วส่งคำขอให้ร้านทาง LINE ร้านจะเช็กว่าโต๊ะว่างและตอบยืนยันกลับ</p></div>
+  <div class="page-head"><h1>Your night.<br>Your table.</h1><p>เลือกคืนและโต๊ะที่อยากได้ แล้วกดส่งข้อความใน LINE ร้านจะเช็กว่าโต๊ะว่างและตอบยืนยันกลับ</p></div>
   <div class="booking-layout">
     <div>
       <div class="date-line"><label for="bookingDate">คืนที่จะมา</label><input id="bookingDate" type="date"></div>
@@ -66,12 +66,12 @@
       <label for="people">จำนวนคน</label><select id="people"></select>
       <label class="checkline" for="ageCheck"><input id="ageCheck" type="checkbox">ทุกคนในโต๊ะอายุ 20 ปีขึ้นไป</label>
       <p id="bookingErr" class="err" role="alert"></p>
-      <button class="btn full" type="submit"><i class="fi-rr-copy" aria-hidden="true"></i>สร้างข้อความจอง</button>
+      <button class="btn full" type="submit"><i class="fi-brands-line" aria-hidden="true"></i>จองผ่าน LINE</button>
       <div id="done" hidden tabindex="-1">
         <p id="doneText" class="gold"></p>
         <pre id="msg"></pre>
-        <a class="btn full" data-l="line"><i class="fi-brands-line" aria-hidden="true"></i>เปิด LINE แล้ววางข้อความ</a>
-        <button class="btn secondary full" type="button" id="copyAgain">คัดลอกอีกครั้ง</button>
+        <a class="btn full" id="sendLine" target="_blank" rel="noopener"><i class="fi-brands-line" aria-hidden="true"></i>เปิด LINE อีกครั้ง</a>
+        <button class="btn secondary full" type="button" id="copyAgain"><i class="fi-rr-copy" aria-hidden="true"></i>คัดลอกข้อความ</button>
       </div>
     </form>
   </div>
@@ -92,7 +92,7 @@
 <section id="gallery" class="page wrapper"><div class="page-head"><h1>Gallery.</h1><p>บรรยากาศจากร้าน</p></div><div id="galleryGrid" class="media-grid"></div></section>
 
 <section id="contact" class="page wrapper">
-  <div class="page-head"><h1>Find us.</h1><p>SLAY ROIET ร้อยเอ็ด<br>เปิด <span data-t="hours"></span></p></div>
+  <div class="page-head"><h1>Find us.</h1><p>SLAY ROIET <span data-t="address"></span><br>เปิด <span data-t="hours"></span></p></div>
   <div class="actions"><a class="btn" data-l="map"><i class="fi-rr-marker" aria-hidden="true"></i>เปิด Google Maps</a><a class="btn secondary" data-l="line"><i class="fi-brands-line" aria-hidden="true"></i>ทัก LINE</a><a class="btn secondary" id="call" hidden></a></div>
   <div class="split know">
     <div><i class="fi-rr-id-badge" aria-hidden="true"></i><h2 class="h3">พกบัตรตัวจริง</h2><p>รับเฉพาะผู้มีอายุ 20 ปีขึ้นไป เตรียมบัตรประชาชนหรือพาสปอร์ตไว้ให้ตรวจ</p></div>

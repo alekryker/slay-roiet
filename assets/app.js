@@ -103,7 +103,7 @@ function listMine() {
 }
 async function copy() {
   let ok = false; try { await navigator.clipboard.writeText($("msg").textContent); ok = true; } catch {}
-  $("doneText").textContent = ok ? "คัดลอกแล้ว วางในแชต LINE ของร้านเพื่อส่งคำขอ โต๊ะเป็นของคุณเมื่อร้านตอบยืนยัน" : "กดค้างที่ข้อความด้านล่างเพื่อคัดลอก แล้ววางในแชต LINE ของร้าน";
+  $("doneText").textContent = "กดส่งข้อความในแชต LINE ของร้าน โต๊ะเป็นของคุณเมื่อร้านตอบยืนยัน " + (ok ? "ถ้า LINE ไม่ขึ้นข้อความ วางได้เลยเพราะคัดลอกไว้แล้ว" : "ถ้า LINE ไม่ขึ้นข้อความ ให้คัดลอกข้อความด้านล่างไปวาง");
 }
 $("copyAgain").onclick = copy;
 const form = $("bookingForm");
@@ -120,7 +120,11 @@ form.onsubmit = async e => {
   $("msg").textContent = `ขอจองโต๊ะ SLAY ROIET\nโต๊ะ: ${picked}\nคืนวันที่: ${thaiDate(d)}\nจำนวน: ${n} คน\nชื่อ: ${name}\nโทร: ${tel}\nทุกคนอายุ 20 ปีขึ้นไป`;
   if (!mine.some(b => b.id === picked && b.date === d)) mine.push({ id: picked, date: d, people: n });
   else mine = mine.map(b => b.id === picked && b.date === d ? { ...b, people: n } : b);
-  saveMine(); await copy(); $("done").hidden = false; $("done").focus();
+  const url = `https://line.me/R/oaMessage/${encodeURIComponent(S.lineId)}/?${encodeURIComponent($("msg").textContent)}`;
+  $("sendLine").href = url;
+  const copied = copy(); // เริ่มคัดลอกก่อนเปิด LINE และเปิดทันทีในจังหวะที่กด ไม่ให้เบราว์เซอร์บล็อก
+  window.open(url, "_blank", "noopener");
+  saveMine(); await copied; $("done").hidden = false; $("done").focus();
 };
 
 if (S.rewards.show) { $("rewards").hidden = false; for (const r of S.rewards.items) { const i = el("div", "item"); i.append(el("span", "", r.name), el("span", "gold", `ใช้ยอด ${r.amount.toLocaleString("th-TH")} บาท`)); $("rewardList").append(i); } }
