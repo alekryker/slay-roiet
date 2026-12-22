@@ -1,4 +1,4 @@
-/* ผังร้านจริง 44 โต๊ะ ใช้วาดทั้งภาพสามมิติหน้าแรกและผังจองโต๊ะ (พิกัดบนผัง 1254 x 1254) */
+/* ผังร้านจริง 44 โต๊ะ ใช้กับจุดแตะบนภาพหน้าแรกและผังจองโต๊ะ (พิกัดบนผัง 1254 x 1254) */
 window.FLOOR = (() => {
 const tables = [];
 const add = (pre, a) => a.forEach(([x, y], i) => tables.push({ id: pre + (i + 1), zone: pre, x, y, r: pre === "VIP" ? 50 : 36 }));
@@ -12,56 +12,11 @@ const plan = `<rect x="52" y="97" width="1136" height="1096" rx="26" fill="#1d0c
 <path d="M312 495A182 182 0 0 1 312 859Z" fill="#c8402f"/><g fill="none" stroke="#ffb08a" stroke-width="2.5" opacity=".7"><path d="M312 540A137 137 0 0 1 312 814"/><path d="M312 588A89 89 0 0 1 312 766"/></g>
 <g fill="#f3d6a4" font-family="Anuphan" font-weight="600" font-size="32" text-anchor="middle"><text x="268" y="162">บาร์</text><text x="987" y="162">บาร์</text><text x="627" y="160" font-size="24">ห้องน้ำ</text><text x="1016" y="1133">ทางเข้า</text><text x="368" y="689" fill="#fff" font-size="36">DJ</text></g>`;
 
-// ฉายภาพไอโซเมตริก
-const P = (x, y, z = 0) => [(x - y) * .866, (x + y) * .5 - z];
-const pts = a => a.map(p => P(...p).map(n => n.toFixed(1)).join()).join(" ");
-const poly = (a, f, o = "") => `<polygon points="${pts(a)}" fill="${f}" ${o}/>`;
-const box = (x, y, w, d, z, h, top, left, right) =>
-  poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], left) +
-  poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], right) +
-  poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], top);
-const arc = (r, z) => Array.from({ length: 33 }, (_, i) => { const a = (-90 + i * 180 / 32) * Math.PI / 180; return [312 + r * Math.cos(a), 675 + r * Math.sin(a), z]; });
-const half = (r, z, h, top, side) => {
-  const a = arc(r, z), b = arc(r, z + h); let s = "";
-  for (let i = 0; i < 32; i++) s += poly([a[i], a[i + 1], b[i + 1], b[i]], side, `stroke="${side}"`);
-  return s + poly([[312, 675 + r, z], [312, 675 - r, z], [312, 675 - r, z + h], [312, 675 + r, z + h]], side) + poly(b, top);
-};
-const lift = t => t.zone === "D" || t.zone === "B" ? 34 : 0;
-const table = t => {
-  const z = lift(t), [cx, cy] = P(t.x, t.y, z), h = 46, rx = t.r * 1.12, ry = t.r * .65;
-  return `<g class="tb" data-id="${t.id}"><ellipse cx="${cx}" cy="${cy}" rx="${rx * 1.75}" ry="${ry * 1.75}" fill="url(#pool)"/><path d="M${cx - rx} ${cy - h}v${h - 8}a${rx} ${ry} 0 0 0 ${2 * rx} 0v${8 - h}Z" fill="url(#drum)"/><ellipse class="tp" cx="${cx}" cy="${cy - h}" rx="${rx}" ry="${ry}"/><ellipse cx="${cx}" cy="${cy - h - 5}" rx="9" ry="5" fill="#fff6df"/><path d="M${cx - 5} ${cy - h - 5}v-15q5-8 10 0v15Z" fill="#ffd58c"/><text x="${cx}" y="${cy - h - 34}">${t.id}</text></g>`;
-};
-function scene() {
-  const W = 1254, H = 330, floor = [[0, 0], [W, 0], [W, W], [0, W]], [dx, dy] = P(400, 675, 0);
-  const beam = (to, r, c, i) => { const s = P(60, 675, 560), e = P(...to); return `<polygon class="beam b${i}" points="${s[0] - 8},${s[1]} ${s[0] + 8},${s[1]} ${e[0] + r},${e[1]} ${e[0] - r},${e[1]}" fill="url(#${c})"/><ellipse class="beam b${i}" cx="${e[0]}" cy="${e[1]}" rx="${r * 1.3}" ry="${r * .65}" fill="url(#pool)" fill-opacity=".6"/>`; };
-  let g = "", s = `<defs>
-<radialGradient id="fl" gradientUnits="userSpaceOnUse" cx="${dx}" cy="${dy}" r="1000" gradientTransform="translate(0 ${dy * .4}) scale(1 .6)"><stop stop-color="#d9452f"/><stop offset=".35" stop-color="#8f2430"/><stop offset=".75" stop-color="#481520"/><stop offset="1" stop-color="#2c0e16"/></radialGradient>
-<linearGradient id="wl" x1="0" x2="1"><stop stop-color="#32101a"/><stop offset=".55" stop-color="#8a2430"/><stop offset="1" stop-color="#5a1824"/></linearGradient>
-<linearGradient id="wr" x1="0" x2="1"><stop stop-color="#48141f"/><stop offset="1" stop-color="#260c14"/></linearGradient>
-<radialGradient id="pool"><stop stop-color="#ffc27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc27a" stop-opacity="0"/></radialGradient>
-<linearGradient id="drum" x1="0" x2="1"><stop stop-color="#6a2a2c"/><stop offset=".5" stop-color="#3a141b"/><stop offset="1" stop-color="#1d0a0f"/></linearGradient>
-<linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd9a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffb06a" stop-opacity=".04"/></linearGradient>
-<linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7a5c" stop-opacity=".5"/><stop offset="1" stop-color="#ff7a5c" stop-opacity=".04"/></linearGradient></defs>`;
-  // พื้นและผนัง
-  s += poly([[0, W, 0], [W, W, 0], [W, W, -46], [0, W, -46]], "#1c090e") + poly([[W, 0, 0], [W, W, 0], [W, W, -46], [W, 0, -46]], "#12060a") + poly(floor, "url(#fl)");
-  for (let i = 1; i < 12; i++) { const k = i * W / 12; for (const [a, b] of [[[k, 0], [k, W]], [[0, k], [W, k]]]) { const p = P(...a), q = P(...b); s += `<path d="M${p}L${q}" stroke="#fff" stroke-opacity=".05" stroke-width="2"/>`; } }
-  s += poly([[0, 0, 0], [0, W, 0], [0, W, H], [0, 0, H]], "url(#wl)") + poly([[0, 0, 0], [W, 0, 0], [W, 0, H], [0, 0, H]], "url(#wr)");
-  for (let i = 1; i < 14; i++) { const k = i * W / 14; for (const a of [[0, k], [k, 0]]) { const p = P(...a), q = P(...a, H); s += `<path d="M${p}L${q}" stroke="#000" stroke-opacity=".16" stroke-width="3"/>`; } }
-  s += `<path d="M${P(0, W, H)}L${P(0, 0, H)}L${P(W, 0, H)}" fill="none" stroke="#ffcf92" stroke-width="7" stroke-linejoin="round"/>`;
-  s += `<g transform="matrix(.866 -.5 0 1 ${P(0, 985, 300)})"><use href="#logo" width="560" height="257" fill="#ffe7c2"/></g>`;
-  // บาร์
-  s += box(103, 60, 330, 78, 0, 84, "#f0c98f", "#7a2a2c", "#481720") + box(822, 60, 330, 78, 0, 84, "#f0c98f", "#7a2a2c", "#481720");
-  // ยกพื้นและบูธดีเจ แล้ววางโต๊ะจากหลังมาหน้า
-  s += box(170, 408, 112, 507, 0, 34, "#6d1e2a", "#ff8a5f", "#8b2a2f") + half(299, 0, 34, "#7d2230", "#ff8a5f");
-  const near = t => t.zone === "D" && +t.id.slice(1) > 7;
-  s += tables.filter(near).sort((a, b) => a.x + a.y - b.x - b.y).map(table).join("");
-  s += half(176, 34, 74, "#2a0d14", "#e0553c") + half(120, 108, 6, "#ffb98a", "#ffb98a") + half(84, 114, 6, "#3a121b", "#3a121b");
-  const rest = tables.filter(t => !near(t)).map(t => [t.x + t.y, table(t), t]);
-  const back = rest.filter(([, , t]) => t.zone !== "B" && t.x < 760 || t.id === "T10"), front = rest.filter(r => !back.includes(r));
-  const draw = a => a.sort((p, q) => p[0] - q[0]).map(p => p[1]).join("");
-  s += beam([700, 330], 150, "b1", 1) + beam([690, 700], 190, "b2", 2) + beam([600, 1010], 160, "b1", 3);
-  s += draw(back) + box(762, 311, 130, 708, 0, 34, "#6d1e2a", "#ff8a5f", "#8b2a2f") + draw(front);
-  return s;
-}
+// ตำแหน่งหน้าโต๊ะบนภาพเรนเดอร์ club.webp [กลาง x, กลาง y, รัศมี x, รัศมี y] เทียบกับภาพกว้าง 1600
+const spots = {T1:[871.2,895.2,28.0,18.7],T2:[928.3,856.2,27.5,18.1],T3:[985.3,817.3,27.0,17.4],T4:[1038.5,781.0,26.6,16.8],T5:[1092.2,744.3,26.1,16.3],T6:[1143.5,709.3,25.7,15.7],T7:[1193.1,675.4,25.2,15.2],T8:[1241.6,642.2,24.8,14.7],T9:[1288.5,610.2,24.5,14.2],T10:[1114.9,519.6,23.3,12.9],T11:[963.6,443.3,22.3,11.9],T12:[892.2,407.0,21.9,11.4],T13:[845.5,432.1,22.2,11.8],T14:[916.4,469.7,22.7,12.3],T15:[224.3,578.5,24.3,13.8],T16:[283.8,549.4,23.8,13.4],T17:[339.0,522.4,23.4,13.0],T18:[688.8,351.2,21.2,10.7],T19:[736.0,328.1,20.9,10.4],T20:[368.4,605.1,24.4,14.2],T21:[423.4,641.9,24.8,14.7],T22:[307.8,636.4,24.8,14.6],T23:[362.6,674.3,25.2,15.2],D1:[767.2,424.5,22.4,11.8],D2:[787.5,468.3,23.0,12.4],D3:[775.0,512.7,23.6,13.0],D4:[725.3,549.4,24.0,13.6],D5:[653.2,574.0,24.3,13.9],D6:[578.8,577.0,24.4,14.0],D7:[498.5,565.5,24.2,13.8],D8:[673.4,392.2,22.0,11.4],D9:[619.7,419.0,22.4,11.8],D10:[565.0,446.3,22.7,12.1],D11:[508.0,474.7,23.1,12.5],D12:[450.9,503.2,23.4,12.9],B1:[1056.7,538.6,23.9,13.4],B2:[1003.3,571.1,24.3,13.9],B3:[948.0,604.7,24.7,14.4],B4:[890.8,639.5,25.2,14.9],B5:[831.4,675.7,25.6,15.5],B6:[772.9,711.2,26.1,16.0],B7:[714.9,746.5,26.5,16.6],VIP1:[463.4,756.3,30.8,19.3],VIP2:[532.9,804.7,31.5,20.2]};
+const scene = () => tables.map(({ id }) => {
+  const [x, y, rx, ry] = spots[id];
+  return `<g class="tb" data-id="${id}"><ellipse class="tp" cx="${x}" cy="${y}" rx="${rx + 3}" ry="${ry + 3}"/><text x="${x}" y="${y - ry - 24}">${id}</text></g>`;
+}).join("");
 return { tables, plan, scene };
 })();
