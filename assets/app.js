@@ -10,6 +10,15 @@ document.querySelectorAll("[data-t]").forEach(e => e.textContent = S[e.dataset.t
 document.querySelectorAll("[data-l]").forEach(e => { const u = S[e.dataset.l]; if (!u) { e.hidden = true; return; } e.href = u; e.target = "_blank"; e.rel = "noopener"; });
 if (S.phone) { const c = $("call"); c.href = "tel:" + S.phone.replace(/[^\d+]/g, ""); c.textContent = "โทร " + S.phone; c.hidden = false; }
 
+// โหมดมืดและสว่าง จำไว้ในเครื่อง
+const root = document.documentElement;
+const themed = () => {
+  const lit = root.dataset.theme === "light"; $("theme").firstElementChild.className = lit ? "fi-rr-moon" : "fi-rr-sun";
+  $("theme").setAttribute("aria-label", lit ? "เปลี่ยนเป็นโหมดมืด" : "เปลี่ยนเป็นโหมดสว่าง"); document.querySelector("meta[name=theme-color]").content = lit ? "#e7e1d0" : "#0f0b0c";
+};
+$("theme").onclick = () => { const lit = root.dataset.theme !== "light"; if (lit) root.dataset.theme = "light"; else delete root.dataset.theme; try { localStorage.setItem("slay-theme", lit ? "light" : "dark"); } catch {} themed(); };
+themed();
+
 // รูปจากโฟลเดอร์ photos/ ส่วนไหนยังไม่มีรูปจะซ่อนไว้
 const shots = g => (window.PHOTOS || []).filter(p => p.startsWith(`/photos/${g}/`) && /\.(jpe?g|png|webp|avif|gif)$/i.test(p)).map(p => p.slice(1).split("/").map(encodeURIComponent).join("/"));
 for (const [g, alt] of [["events", "โปสเตอร์กิจกรรม"], ["menu", "เมนูหน้า"], ["gallery", "บรรยากาศร้าน"]]) {
