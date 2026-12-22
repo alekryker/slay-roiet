@@ -23,7 +23,7 @@ const shots = g => (window.PHOTOS || []).filter(p => p.startsWith(`/photos/${g}/
 const missing = [];
 for (const [g, alt, th] of [["events", "โปสเตอร์กิจกรรม", "โปสเตอร์งาน"], ["menu", "เมนูหน้า", "เมนู"], ["gallery", "บรรยากาศร้าน", "ภาพร้าน"]]) {
   const list = g === "events" ? shots(g).reverse() : shots(g);
-  if (!list.length) { missing.push(th); document.querySelectorAll(`[data-photo=${g}]`).forEach(e => e.hidden = true); continue; }
+  if (!list.length) { if (g === "menu") continue; missing.push(th); document.querySelectorAll(`[data-photo=${g}]`).forEach(e => e.hidden = true); continue; }
   list.forEach((src, i) => {
     const b = el("button", "shot"), im = el("img"); b.type = "button"; im.loading = "lazy"; im.src = src; im.alt = `${alt} ${i + 1}`; b.append(im);
     b.onclick = () => { $("lightboxImg").src = src; $("lightboxImg").alt = im.alt; $("photoDialog").showModal(); }; $(g + "Grid").append(b);
@@ -34,6 +34,20 @@ const hero = shots("hero")[0];
 if (hero) { $("heroPhoto").src = hero; $("heroPhoto").hidden = false; $("home").classList.add("has-photo"); }
 $("closePhoto").onclick = () => $("photoDialog").close();
 $("photoDialog").onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };
+
+// เมนู
+const openTab = i => {
+  [...$("tabs").children].forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; });
+  $("menuList").setAttribute("aria-labelledby", "tab" + i);
+  $("menuList").replaceChildren(...S.menu[i].groups.map(g => {
+    const d = el("div", "group"), ul = el("ul"); d.append(el("h3", "", g.name), ul);
+    for (const [n, p, out] of g.items) { const li = el("li", out ? "out" : ""); li.append(el("span", "", n), el("b", "", out || p.toLocaleString("en-US"))); ul.append(li); }
+    return d;
+  }));
+};
+S.menu.forEach((m, i) => { const b = el("button", "", m.tab); b.type = "button"; b.id = "tab" + i; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "menuList"); b.onclick = () => openTab(i); $("tabs").append(b); });
+$("tabs").onkeydown = e => { const n = S.menu.length, i = [...$("tabs").children].indexOf(e.target), k = { ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key]; if (k == null) return; openTab((k + n) % n); $("tabs").children[(k + n) % n].focus(); };
+openTab(0);
 
 // วันที่ตามเวลาไทย
 const bkk = () => new Date(Date.now() + 7 * 36e5), iso = d => d.toISOString().slice(0, 10), hm = () => bkk().toISOString().slice(11, 16);
@@ -77,17 +91,17 @@ function paint() {
   [...$("nights").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.d === night));
   $("selectedTable").textContent = picked || "?";
   const hold = holdOf(night), name = fmt(night, { weekday: "long", day: "numeric", month: "long" });
-  $("tNight").textContent = name; $("tHold").textContent = `มารับโต๊ะก่อน ${hold} น. โต๊ะละไม่เกิน ${B.maxPeople} คน`;
+  $("tNight").textContent = name; $("tHold").textContent = `มารับโต๊ะก่อน ${hold} น. โต๊ะละไม่เกิน\u00a0${B.maxPeople}\u00a0คน`;
   $("nightFor").textContent = `เวลาของ${name}`;
   const st = [[S.openAt, "ร้านเปิด"], [B.closeAt, "ปิดรับจอง"], [hold, "มารับโต๊ะก่อนเวลานี้"]], end = toMin(st[2][0]) + 60, span = end - toMin(st[0][0]);
   $("line").replaceChildren(...st.map(([t, x], i) => { const li = el("li"); li.style.width = Math.max(24, ((i < 2 ? toMin(st[i + 1][0]) : end) - toMin(t)) / span * 100) + "%"; li.append(el("b", "", t), el("span", "", x)); return li; }));
 }
 
-// ซูมผัง มือถือเริ่มที่ขยายแล้วเพื่อให้แตะง่าย
+// ซูมผัง เริ่มที่เห็นทั้งร้านพอดีจอ
 let zoom = 1; const ms = $("mapScroll");
 function setZoom(n) { const c = (ms.scrollLeft + ms.clientWidth / 2) / zoom; zoom = Math.max(1, Math.min(2.5, n)); $("map").style.width = zoom * 100 + "%"; ms.scrollLeft = c * zoom - ms.clientWidth / 2; $("zoomOut").disabled = zoom === 1; $("zoomIn").disabled = zoom === 2.5; }
 function center() { const t = F.tables.find(t => t.id === picked); if (t) ms.scrollLeft = (t.x - 50) / 1140 * $("map").offsetWidth - ms.clientWidth / 2; }
-$("zoomOut").onclick = () => setZoom(zoom - .5); $("zoomIn").onclick = () => setZoom(zoom + .5); setZoom(innerWidth < 600 ? 1.5 : 1); if (zoom > 1) ms.scrollLeft = 0;
+$("zoomOut").onclick = () => setZoom(zoom - .5); $("zoomIn").onclick = () => setZoom(zoom + .5); setZoom(1);
 
 // คำขอจอง เก็บในเครื่องลูกค้าเฉพาะโต๊ะ วัน และจำนวนคน
 const KEY = "slay-requests"; let mine = [];

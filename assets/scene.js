@@ -33,7 +33,6 @@ const table = t => {
 };
 function scene() {
   const W = 1254, H = 330, floor = [[0, 0], [W, 0], [W, W], [0, W]], [dx, dy] = P(400, 675, 0);
-  const wallText = (x, y, z, s, m, size, o) => { const p = P(x, y, z); return `<text transform="matrix(${m} ${p[0]} ${p[1]})" font-size="${size}" font-weight="700" letter-spacing="-4" ${o}>${s}</text>`; };
   const beam = (to, r, c, i) => { const s = P(60, 675, 560), e = P(...to); return `<polygon class="beam b${i}" points="${s[0] - 8},${s[1]} ${s[0] + 8},${s[1]} ${e[0] + r},${e[1]} ${e[0] - r},${e[1]}" fill="url(#${c})"/><ellipse class="beam b${i}" cx="${e[0]}" cy="${e[1]}" rx="${r * 1.3}" ry="${r * .65}" fill="url(#pool)" fill-opacity=".6"/>`; };
   let g = "", s = `<defs>
 <radialGradient id="fl" gradientUnits="userSpaceOnUse" cx="${dx}" cy="${dy}" r="1000" gradientTransform="translate(0 ${dy * .4}) scale(1 .6)"><stop stop-color="#d9452f"/><stop offset=".35" stop-color="#8f2430"/><stop offset=".75" stop-color="#481520"/><stop offset="1" stop-color="#2c0e16"/></radialGradient>
@@ -49,7 +48,7 @@ function scene() {
   s += poly([[0, 0, 0], [0, W, 0], [0, W, H], [0, 0, H]], "url(#wl)") + poly([[0, 0, 0], [W, 0, 0], [W, 0, H], [0, 0, H]], "url(#wr)");
   for (let i = 1; i < 14; i++) { const k = i * W / 14; for (const a of [[0, k], [k, 0]]) { const p = P(...a), q = P(...a, H); s += `<path d="M${p}L${q}" stroke="#000" stroke-opacity=".16" stroke-width="3"/>`; } }
   s += `<path d="M${P(0, W, H)}L${P(0, 0, H)}L${P(W, 0, H)}" fill="none" stroke="#ffcf92" stroke-width="7" stroke-linejoin="round"/>`;
-  s += wallText(0, 1010, 118, "SLAY.", ".866 -.5 0 1", 218, 'fill="#ffe7c2"') + wallText(420, 0, 205, "ROIET", ".866 .5 0 1", 118, 'fill="none" stroke="#ffcf92" stroke-width="3"');
+  s += `<g transform="matrix(.866 -.5 0 1 ${P(0, 985, 300)})"><use href="#logo" width="560" height="257" fill="#ffe7c2"/></g>`;
   // บาร์
   s += box(103, 60, 330, 78, 0, 84, "#f0c98f", "#7a2a2c", "#481720") + box(822, 60, 330, 78, 0, 84, "#f0c98f", "#7a2a2c", "#481720");
   // ยกพื้นและบูธดีเจ แล้ววางโต๊ะจากหลังมาหน้า
