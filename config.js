@@ -1,51 +1,34 @@
-/* ─────────────────────────────────────────────────────────────
-   ข้อมูลร้าน SLAYROIET: แก้ไฟล์นี้ไฟล์เดียว หน้าเว็บเปลี่ยนตามทั้งหมด
-   ช่องที่เป็น "" คือยังไม่มีข้อมูล เว็บจะซ่อนปุ่มนั้นให้เอง
-   ───────────────────────────────────────────────────────────── */
+/* ข้อมูลร้าน SLAY ROIET: แก้ที่นี่ หน้าเว็บเปลี่ยนตามทั้งหมด
+   รูปภาพไม่ต้องแก้ไฟล์นี้ อัปโหลดเข้าโฟลเดอร์ photos/ ได้เลย (ดู README) */
 window.SHOP = {
-  // เปลี่ยนเป็น false เมื่อแก้เวลา ตารางดนตรี เมนู และโซนเป็นของจริงแล้ว
-  sample: true,
+  tagline: "เหมือนทองหล่อมาอยู่ร้อยเอ็ด",
+  music: "Hip-hop / R&B / Pop / Open format",
+  hours: "21:00 น. จนดึก",
+  phone: "",                       // ใส่แล้วจะมีปุ่มโทร เช่น "0812345678"
 
-  phone: "",       // เช่น "0812345678"
-  lineId: "",      // LINE OA ใส่ @ ด้วย เช่น "@slayroiet"
-  facebook: "",    // ลิงก์เต็ม https://...
-  instagram: "",
-  tiktok: "",
-  address: "",     // ที่อยู่ร้าน
-  mapUrl: "",      // ลิงก์แชร์จาก Google Maps
+  line: "https://lin.ee/nn11fpK",
+  map: "https://maps.app.goo.gl/cZu27pUjTnU7KSZE6",
+  instagram: "https://www.instagram.com/slay.roiet/",
+  facebook: "https://www.facebook.com/share/1DsesAKhAW/",
+  tiktok: "https://www.tiktok.com/@slay.roiet",
 
-  // เวลาเปิดปิด ถ้าปิดหลังเที่ยงคืนให้ใส่เช่น "01:00"
-  open: "18:00",
-  close: "00:00",
-  lastBooking: "21:00",
+  booking: {
+    daysAhead: 30,
+    maxPeople: 4,
+    closeAt: "22:00",              // ปิดรับจองของคืนนั้น
+    holdUntil: "23:30",            // รับโต๊ะก่อนเวลานี้
+    holdUntilFriSat: "22:30",
+    closedTables: []               // โต๊ะที่ไม่เปิดให้จอง เช่น ["VIP1", "T5"]
+  },
 
-  // เริ่มที่วันอาทิตย์ ถ้าร้านหยุดวันไหนใส่ closed: true
-  // icon ดูชื่อที่ใช้ได้ใน assets/icons.css
-  week: [
-    { day: "อาทิตย์",  icon: "guitar",     title: "อะคูสติกเบา ๆ",   note: "นั่งคุยกันรู้เรื่อง ปิดท้ายสุดสัปดาห์" },
-    { day: "จันทร์",   closed: true },
-    { day: "อังคาร",   icon: "headphones", title: "เพลย์ลิสต์ร้าน",   note: "ขอเพลงได้ที่พนักงาน" },
-    { day: "พุธ",      icon: "guitar",     title: "โฟล์กซอง",        note: "กีตาร์ตัวเดียวกับเพลงที่ร้องตามได้" },
-    { day: "พฤหัสบดี", icon: "microphone", title: "หมอลำอินดี้",      note: "พิณ แคน โหวด กับจังหวะใหม่" },
-    { day: "ศุกร์",    icon: "drum",       title: "วงสดเต็มวง",       note: "ป๊อปร็อกยาวถึงปิดร้าน" },
-    { day: "เสาร์",    icon: "turntable",  title: "วงสด ต่อด้วยดีเจ",  note: "คืนที่โต๊ะเต็มเร็วที่สุด" }
-  ],
-
-  // price ใส่ตัวเลขเป็นบาท ถ้า null จะไม่แสดงราคา
-  food: [
-    { icon: "drumstick",    name: "ไก่ทอดสมุนไพร",     note: "ตะไคร้ ใบมะกรูดทอดกรอบ", price: null },
-    { icon: "pepper-hot",   name: "ลาบหมูคั่ว",         note: "ข้าวคั่วใหม่ บอกระดับเผ็ดได้", price: null },
-    { icon: "soup",         name: "ต้มแซ่บกระดูกอ่อน",   note: "หม้อไฟ ตักแบ่งกันได้ทั้งโต๊ะ", price: null },
-    { icon: "salad",        name: "ตำถาด",             note: "เส้นขนมจีน หมูยอ ไข่ต้ม ผักสด", price: null },
-    { icon: "shrimp",       name: "กุ้งแช่น้ำปลา",       note: "น้ำจิ้มซีฟู้ด มะระ กระเทียมสด", price: null },
-    { icon: "fish",         name: "ปลาเผาเกลือ",        note: "กับแจ่วและผักลวก", price: null },
-    { icon: "french-fries", name: "เฟรนช์ฟรายส์",       note: "ของกินเล่นระหว่างรอวงขึ้น", price: null },
-    { icon: "bowl-rice",    name: "ข้าวผัดปูจานใหญ่",    note: "รองท้องก่อนเริ่มคืน", price: null }
-  ],
-
-  zones: [
-    { id: "stage",  name: "หน้าเวที",   note: "เสียงดังที่สุด เห็นวงชัด" },
-    { id: "middle", name: "กลางร้าน",   note: "เหมาะกับกลุ่มใหญ่" },
-    { id: "garden", name: "ด้านนอก",   note: "คุยกันสบายกว่า" }
-  ]
+  // เปลี่ยน show เป็น true เมื่อพร้อมให้ลูกค้าแลกจริง
+  rewards: {
+    show: false,
+    items: [
+      { amount: 500,  name: "ส่วนลดอาหาร 20 บาท" },
+      { amount: 1000, name: "ส่วนลดอาหาร 50 บาท" },
+      { amount: 2000, name: "ส่วนลดอาหาร 150 บาท" },
+      { amount: 3000, name: "เสื้อ SLAY" }
+    ]
+  }
 };
