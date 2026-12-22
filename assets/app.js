@@ -3,7 +3,7 @@ const S = window.SHOP, B = S.booking, F = window.FLOOR, $ = id => document.getEl
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const icon = c => { const i = el("i", c); i.setAttribute("aria-hidden", "true"); return i; };
 
-$("scene").innerHTML = F.scene(); $("plan").innerHTML = F.plan;
+$("plan").innerHTML = F.plan;
 
 // ข้อความและลิงก์จาก config
 document.querySelectorAll("[data-t]").forEach(e => e.textContent = S[e.dataset.t]);
@@ -81,21 +81,19 @@ function live() {
   $("live").textContent = left > 0 ? `ปิดรับจองคืนนี้ใน ${h ? h + " ชม. " : ""}${m ? m + " นาที" : ""}`.trim() : "ปิดรับจองคืนนี้แล้ว จองคืนถัดไปได้เลย";
 }
 
-// โต๊ะบนผังและในภาพหน้าแรก
-const btns = [], tbs = [...document.querySelectorAll(".tb")];
+// โต๊ะบนผัง
+const btns = [];
 const pick = id => { picked = id; $("bookingErr").textContent = ""; $("done").hidden = true; paint(); };
 for (const t of F.tables) {
   const off = B.closedTables.includes(t.id), b = el("button", t.zone, t.id); b.type = "button"; b.disabled = off;
   b.style.left = (t.x - 50) / 11.4 + "%"; b.style.top = (t.y - 95) / 11 + "%"; b.setAttribute("aria-label", "โต๊ะ " + t.id + (off ? " ไม่เปิดจอง" : ""));
   b.onclick = () => pick(t.id); btns.push(b); $("map").append(b);
-  if (off) tbs.find(g => g.dataset.id === t.id).classList.add("off");
 }
-$("scene").onclick = e => { const g = e.target.closest(".tb"); if (!g) return; pick(g.dataset.id); center(); $("booking").scrollIntoView(); };
 for (let i = 1; i <= B.maxPeople; i++) {
   const l = el("label"), r = el("input"); r.type = "radio"; r.name = "people"; r.value = i; r.id = "p" + i; r.checked = i === B.maxPeople; l.htmlFor = r.id; l.append(r, String(i)); $("people").append(l);
 }
 function paint() {
-  btns.forEach(b => b.setAttribute("aria-pressed", b.textContent === picked)); tbs.forEach(g => g.classList.toggle("on", g.dataset.id === picked));
+  btns.forEach(b => b.setAttribute("aria-pressed", b.textContent === picked));
   [...$("nights").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.d === night));
   $("selectedTable").textContent = picked || "เลือกโต๊ะ";
   const hold = holdOf(night), name = fmt(night, { weekday: "long", day: "numeric", month: "long" });
@@ -105,7 +103,6 @@ function paint() {
 // ซูมผัง เริ่มที่เห็นทั้งร้านพอดีจอ
 let zoom = 1; const ms = $("mapScroll");
 function setZoom(n) { const c = (ms.scrollLeft + ms.clientWidth / 2) / zoom; zoom = Math.max(1, Math.min(2.5, n)); $("map").style.width = zoom * 100 + "%"; ms.scrollLeft = c * zoom - ms.clientWidth / 2; $("zoomOut").disabled = zoom === 1; $("zoomIn").disabled = zoom === 2.5; }
-function center() { const t = F.tables.find(t => t.id === picked); if (t) ms.scrollLeft = (t.x - 50) / 1140 * $("map").offsetWidth - ms.clientWidth / 2; }
 $("zoomOut").onclick = () => setZoom(zoom - .5); $("zoomIn").onclick = () => setZoom(zoom + .5); setZoom(1);
 
 // คำขอจอง เก็บในเครื่องลูกค้าเฉพาะโต๊ะ วัน และจำนวนคน
