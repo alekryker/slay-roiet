@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SLAYROIET ร้านนั่งดื่มและดนตรีสด ร้อยเอ็ด</title>
+<meta name="description" content="SLAYROIET ร้อยเอ็ด ดูตารางดนตรีสด เมนูอาหาร จองโต๊ะ และการเดินทาง สำหรับผู้มีอายุ 20 ปีขึ้นไป">
+<meta property="og:title" content="SLAYROIET ร้อยเอ็ด">
+<meta property="og:description" content="ตารางดนตรีสด เมนูอาหาร และจองโต๊ะ สำหรับผู้มีอายุ 20 ปีขึ้นไป">
+<meta property="og:locale" content="th_TH">
+<meta name="theme-color" content="#cf2a18">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anuphan-thai-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/icons.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+
+<header class="top">
+  <a class="logo" href="#home">SLAYROIET</a>
+  <button id="menuBtn" class="menu" aria-expanded="false" aria-controls="nav" aria-label="เมนู"><i class="fi-sr-menu-burger" aria-hidden="true"></i></button>
+  <nav id="nav" aria-label="เมนูหลัก">
+    <a href="#music">ดนตรี</a>
+    <a href="#food">อาหาร</a>
+    <a href="#rules">ก่อนมาร้าน</a>
+    <a href="#contact">ติดต่อ</a>
+    <a class="btn pink" href="#book">จองโต๊ะ</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <picture>
+    <source media="(min-width:900px)" srcset="assets/img/hero-wide.svg">
+    <img src="assets/img/hero-tall.svg" alt="ภาพวาดโหวด เครื่องดนตรีของร้อยเอ็ด อยู่กลางแสงเวทีเหนือผู้ชม">
+  </picture>
+  <div class="hero-text">
+    <h1>SLAYROIET</h1>
+    <p class="lead">ดนตรีสด กับแกล้ม และโต๊ะของคุณ กลางเมืองที่มีโหวดเป็นเสียงประจำถิ่น</p>
+    <p class="status" id="status" role="status"></p>
+    <div class="row">
+      <a class="btn ink" href="#book"><i class="fi-sr-calendar-clock" aria-hidden="true"></i>จองโต๊ะ</a>
+      <a class="btn line" href="#music">ดูว่าคืนนี้เล่นอะไร</a>
+    </div>
+  </div>
+</section>
+
+<p class="sample" id="sample" hidden>เวลาเปิดปิด ตารางดนตรี เมนู โซนที่นั่ง และกติการ้านในหน้านี้เป็นตัวอย่าง รอร้านยืนยันข้อมูลจริง</p>
+
+<section class="band dark" id="music">
+  <h2>ดนตรีสดทั้งสัปดาห์</h2>
+  <ol class="week" id="week"></ol>
+</section>
+
+<section class="band rose" id="food">
+  <div class="head">
+    <h2>กับแกล้มและจานหลัก</h2>
+    <p>แพ้อาหารอะไร บอกพนักงานก่อนสั่งได้เลย</p>
+  </div>
+  <ul class="food" id="foodList"></ul>
+</section>
+
+<section class="band red" id="book">
+  <div class="book">
+    <div>
+      <h2>จองโต๊ะ</h2>
+      <p>กรอกรายละเอียด แล้วส่งข้อความให้ร้าน โต๊ะจะเป็นของคุณเมื่อร้านตอบยืนยันกลับ</p>
+      <ul class="ticks">
+        <li><i class="fi-sr-users-alt" aria-hidden="true"></i>มากันเกิน 20 คน ติดต่อร้านโดยตรง</li>
+        <li><i class="fi-sr-cake-birthday" aria-hidden="true"></i>ฉลองวันเกิด เขียนไว้ในหมายเหตุ</li>
+        <li><i class="fi-sr-id-badge" aria-hidden="true"></i>ทุกคนในโต๊ะต้องอายุ 20 ปีขึ้นไป</li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label for="fName">ชื่อผู้จอง<input id="fName" name="name" autocomplete="name" maxlength="60" required></label>
+        <label for="fTel">เบอร์โทร<input id="fTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>
+        <label for="fDate">วันที่<input id="fDate" name="date" type="date" required></label>
+        <label for="fTime">เวลามาถึง<select id="fTime" name="time"></select></label>
+      </div>
+      <label for="fPeople">จำนวนคน<input id="fPeople" name="people" type="number" inputmode="numeric" min="1" max="20" value="4" required></label>
+      <fieldset><legend>โซนที่อยากนั่ง</legend><div class="zones" id="zones"></div></fieldset>
+      <label for="fNote">หมายเหตุ (ไม่บังคับ)<textarea id="fNote" name="note" rows="2" maxlength="200"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn ink wide" id="send" type="submit"></button>
+      <div id="done" class="done" hidden tabindex="-1">
+        <p id="doneText"></p>
+        <pre id="msg"></pre>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band dark" id="rules">
+  <h2>รู้ไว้ก่อนมาร้าน</h2>
+  <div class="rules">
+    <div class="age"><b>20+</b><p>รับเฉพาะผู้มีอายุ 20 ปีขึ้นไป เตรียมบัตรประชาชนหรือพาสปอร์ตตัวจริงไว้ให้ตรวจที่ประตู</p></div>
+    <ul>
+      <li><i class="fi-sr-taxi" aria-hidden="true"></i><div><h3>ดื่มแล้วไม่ขับ</h3><p>ให้พนักงานช่วยเรียกรถ หรือตกลงกันก่อนว่าใครเป็นคนขับและไม่ดื่ม</p></div></li>
+      <li><i class="fi-sr-shield-check" aria-hidden="true"></i><div><h3>ไม่สบายใจ บอกเรา</h3><p>ถูกคุกคามหรือรู้สึกไม่ปลอดภัย แจ้งพนักงานคนไหนก็ได้ทันที</p></div></li>
+      <li><i class="fi-sr-smoking-ban" aria-hidden="true"></i><div><h3>งดสูบในร้าน</h3><p>รวมถึงบุหรี่ไฟฟ้า ถามพนักงานเรื่องจุดที่สูบได้</p></div></li>
+      <li><i class="fi-sr-door-open" aria-hidden="true"></i><div><h3>ขอไม่เสิร์ฟต่อ</h3><p>ร้านไม่ขายเครื่องดื่มแอลกอฮอล์ให้ผู้ที่เมาจนครองสติไม่ได้</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band rose" id="contact">
+  <h2>มาหาเรา</h2>
+  <div class="contact">
+    <dl>
+      <div><dt><i class="fi-sr-clock-three" aria-hidden="true"></i>เวลาเปิด</dt><dd id="cHours"></dd></div>
+      <div><dt><i class="fi-sr-marker" aria-hidden="true"></i>ที่อยู่</dt><dd id="cAddr"></dd></div>
+      <div><dt><i class="fi-sr-phone-call" aria-hidden="true"></i>โทร</dt><dd id="cTel"></dd></div>
+    </dl>
+    <div class="links" id="links"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="logo">SLAYROIET</p>
+  <p>การดื่มเครื่องดื่มแอลกอฮอล์มีผลเสียต่อสุขภาพ ห้ามจำหน่ายให้ผู้มีอายุต่ำกว่า 20 ปี</p>
+  <p>ต้องการปรึกษาเรื่องเลิกเหล้า โทร <a href="tel:1413">1413</a> · เจ็บป่วยฉุกเฉิน โทร <a href="tel:1669">1669</a></p>
+  <p>ไอคอนโดย <a href="https://www.flaticon.com/uicons" rel="noopener" target="_blank">UIcons จาก Flaticon</a></p>
+</footer>
+
+<dialog id="gate" aria-labelledby="gateT">
+  <div id="gateAsk">
+    <p class="logo">SLAYROIET</p>
+    <h2 id="gateT">คุณอายุ 20 ปีขึ้นไปหรือไม่</h2>
+    <p>เว็บไซต์นี้เป็นของร้านที่จำหน่ายเครื่องดื่มแอลกอฮอล์</p>
+    <button class="btn ink wide" id="gateYes">ใช่ อายุ 20 ปีขึ้นไป</button>
+    <button class="btn line wide" id="gateNo">ยังไม่ถึง</button>
+  </div>
+  <div id="gateStop" hidden tabindex="-1">
+    <h2>ไว้เจอกันตอนอายุครบ 20</h2>
+    <p>หน้านี้เปิดให้เฉพาะผู้มีอายุ 20 ปีขึ้นไป ปิดแท็บนี้ได้เลย</p>
+    <button class="btn line wide" id="gateBack">กดผิด กลับไปตอบใหม่</button>
+  </div>
+</dialog>
+
+<noscript><p class="sample">เปิด JavaScript เพื่อดูตารางดนตรี เมนู และจองโต๊ะ เว็บนี้สำหรับผู้มีอายุ 20 ปีขึ้นไป</p></noscript>
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
