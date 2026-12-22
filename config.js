@@ -22,6 +22,18 @@ window.SHOP = {
     closedTables: []               // โต๊ะที่ไม่เปิดให้จอง เช่น ["VIP1", "T5"]
   },
 
+  // โปรโมชั่น แท็บแรกของเมนู เปลี่ยน show เป็น false เพื่อซ่อน
+  promo: {
+    show: true,
+    tab: "โปรโมชั่น",
+    time: "00:30",
+    items: [
+      { name: "SINGHA",  deal: "3 FREE 1", price: 360,  img: "promo-singha3" },
+      { name: "REGENCY", deal: "2 MIX 5",  price: 999,  img: "promo-regency2" },
+      { name: "REGENCY", deal: "2 FREE 1", price: 1798, img: "promo-regency3" }
+    ]
+  },
+
   // เมนู: [ชื่อ, ราคา, รูป, "หมด"]
   // รูปคือชื่อไฟล์ใน assets/menu ไม่ต้องใส่ .webp ถ้าไม่มีรูปใส่ ""  ถ้าของหมดเติม "หมด" ต่อท้าย
   menu: [

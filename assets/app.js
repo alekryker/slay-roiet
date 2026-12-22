@@ -34,18 +34,28 @@ if (hero) { $("heroPhoto").src = hero; $("heroPhoto").hidden = false; $("home").
 $("closePhoto").onclick = () => $("photoDialog").close();
 $("photoDialog").onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };
 
-// เมนู
+// เมนู ถ้าเปิดโปรโมชั่นจะเป็นแท็บแรก
+const tabs = S.promo?.show ? [S.promo, ...S.menu] : S.menu;
+const promos = p => {
+  const d = el("div", "promo"), h = el("h3", "", "Promotion "), ul = el("ul"); h.append(el("b", "", p.time)); d.append(h, ul);
+  for (const i of p.items) {
+    const li = el("li"), t = el("div", "deal"), v = el("div", "pack"), im = el("img"); im.src = `assets/menu/${i.img}.webp`; im.alt = ""; im.decoding = "sync";
+    t.append(el("strong", "", i.name), el("span", "", i.deal), el("b", "", i.price.toLocaleString("en-US") + ".-")); v.append(im); li.append(t, v); ul.append(li);
+  }
+  return d;
+};
 const openTab = i => {
   [...$("tabs").children].forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; });
   $("menuList").setAttribute("aria-labelledby", "tab" + i);
-  $("menuList").replaceChildren(...S.menu[i].groups.map(g => {
+  if (tabs[i].items) return $("menuList").replaceChildren(promos(tabs[i]));
+  $("menuList").replaceChildren(...tabs[i].groups.map(g => {
     const pics = g.items.some(i => i[2]), d = el("div", pics ? "group shelf" : "group"), ul = el("ul"); d.append(el("h3", "", g.name), ul);
     const n = g.items.length; d.style.setProperty("--n", n); d.style.setProperty("--c", n <= 4 ? n : n % 4 === 0 ? 4 : 3);
     for (const [n, p, img, out] of g.items) {
       const li = el("li", out ? "out" : "");
       if (pics) {
         const box = el("div", "pic");
-        if (img) { const im = el("img"); im.src = `assets/menu/${img}.webp`; im.alt = ""; box.append(im); } else box.append(icon(/เหยือก/.test(n) ? "i-jug" : "i-bottle"));
+        if (img) { const im = el("img"); im.src = `assets/menu/${img}.webp`; im.alt = ""; im.decoding = "sync"; box.append(im); } else box.append(icon(/เหยือก/.test(n) ? "i-jug" : "i-bottle"));
         li.append(box);
       }
       li.append(el("span", "", n.replace(/ (\d+) (ml|L)$/, " $1\u00a0$2")), el("b", "", out || p.toLocaleString("en-US"))); ul.append(li);
@@ -53,11 +63,11 @@ const openTab = i => {
     return d;
   }));
 };
-S.menu.forEach((m, i) => { const b = el("button", "", m.tab); b.type = "button"; b.id = "tab" + i; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "menuList"); b.onclick = () => openTab(i); $("tabs").append(b); });
-$("tabs").onkeydown = e => { const n = S.menu.length, i = [...$("tabs").children].indexOf(e.target), k = { ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key]; if (k == null) return; openTab((k + n) % n); $("tabs").children[(k + n) % n].focus(); };
+tabs.forEach((m, i) => { const b = el("button", "", m.tab); b.type = "button"; b.id = "tab" + i; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "menuList"); b.onclick = () => openTab(i); $("tabs").append(b); });
+$("tabs").onkeydown = e => { const n = tabs.length, i = [...$("tabs").children].indexOf(e.target), k = { ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key]; if (k == null) return; openTab((k + n) % n); $("tabs").children[(k + n) % n].focus(); };
 openTab(0);
 // โหลดรูปขวดแท็บอื่นรอไว้ กดแล้วขึ้นทันที
-addEventListener("load", () => { for (const m of S.menu) for (const g of m.groups) for (const i of g.items) if (i[2]) new Image().src = `assets/menu/${i[2]}.webp`; });
+addEventListener("load", () => { for (const m of tabs) for (const g of m.groups || []) for (const i of g.items) if (i[2]) new Image().src = `assets/menu/${i[2]}.webp`; });
 
 // วันที่ตามเวลาไทย
 const bkk = () => new Date(Date.now() + 7 * 36e5), iso = d => d.toISOString().slice(0, 10), hm = () => bkk().toISOString().slice(11, 16);
