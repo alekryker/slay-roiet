@@ -79,6 +79,8 @@ form{position:sticky;top:80px;display:grid;gap:24px}
 .posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,45%),1fr));gap:12px}.posters .shot{aspect-ratio:4/5}#menuGrid .shot img{object-fit:contain}
 .mosaic{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,45%),1fr));gap:12px}.mosaic .shot{aspect-ratio:1}
 
+#faq{padding-bottom:clamp(20px,3vw,40px)}#faq h2{font-size:clamp(23px,2.6vw,32px);font-weight:700}.faq{border-bottom:1px solid var(--line)}.faq details{border-top:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq h3{font-size:16px;font-weight:600}.faq summary i{flex:none;color:var(--hot);transition:transform .2s}.faq [open] summary i{transform:rotate(45deg)}.faq p{max-width:680px;padding-bottom:18px;color:var(--soft)}
 #menu h2,#contact h2{font-size:clamp(28px,3.6vw,46px);font-weight:700}#menu{padding-block:clamp(32px,4.6vw,60px)}#menu h2{font-size:clamp(23px,2.6vw,32px)}#menu .head{margin-bottom:6px}
 .contact{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px 80px}.contact p{margin-top:8px}
 .links{display:flex;flex-wrap:wrap;gap:18px clamp(14px,2.4vw,28px)}.links a{display:grid;justify-items:center;gap:8px;width:72px;font-size:12.5px;text-decoration:none;color:var(--soft);white-space:nowrap}

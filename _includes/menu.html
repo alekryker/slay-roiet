@@ -1,0 +1,29 @@
+{%- assign s = site.data.shop -%}{%- assign k = 0 -%}
+  <div class="tabs" id="tabs" role="tablist" aria-label="หมวดเมนู">
+{%- if s.promo.show %}<button type="button" role="tab" id="tab0" aria-controls="panel0">{{ s.promo.tab }}</button>{% assign k = 1 %}{% endif -%}
+{%- for m in s.menu %}{% assign i = forloop.index0 | plus: k %}<button type="button" role="tab" id="tab{{ i }}" aria-controls="panel{{ i }}">{{ m.tab }}</button>{% endfor -%}
+</div>
+  <div id="menuList">
+{%- if s.promo.show %}
+  <div class="list" role="tabpanel" tabindex="0" id="panel0" aria-labelledby="tab0"><div class="promo"><h3>Promotion <b>{{ s.promo.time }}</b></h3><ul>
+  {%- for i in s.promo.items %}
+    <li><div class="deal"><strong>{{ i.name }}</strong> <span>{{ i.deal }}</span> <b>{% include baht.html n=i.price %}.-</b></div><div class="pack"><img src="assets/menu/{{ i.img }}.webp" alt="" decoding="sync"></div></li>
+  {%- endfor %}
+  </ul></div></div>
+{%- endif %}
+{%- for m in s.menu %}{% assign i = forloop.index0 | plus: k %}
+  <div class="list" role="tabpanel" tabindex="0" id="panel{{ i }}" aria-labelledby="tab{{ i }}"{% if i > 0 %} hidden{% endif %}>
+  {%- for g in m.groups %}
+    {%- assign n = g.items | size %}{% assign four = n | modulo: 4 %}{% assign c = 3 %}{% if n <= 4 %}{% assign c = n %}{% elsif four == 0 %}{% assign c = 4 %}{% endif %}
+    {%- assign shelf = false %}{% for x in g.items %}{% if x[2] and x[2] != "" %}{% assign shelf = true %}{% endif %}{% endfor %}
+    <div class="group{% if shelf %} shelf{% endif %}" style="--n:{{ n }};--c:{{ c }}"><h3>{{ g.name }}</h3><ul>
+    {%- for x in g.items %}
+      <li{% if x[3] %} class="out"{% endif %}>
+      {%- if shelf %}<div class="pic">{% if x[2] and x[2] != "" %}<img src="assets/menu/{{ x[2] }}.webp" alt="" decoding="sync">{% elsif x[0] contains "เหยือก" %}<i class="i-jug" aria-hidden="true"></i>{% else %}<i class="i-bottle" aria-hidden="true"></i>{% endif %}</div>{% endif -%}
+      <span>{{ x[0] | escape | replace: " ml", "&nbsp;ml" | replace: "1 L", "1&nbsp;L" }}</span> <b>{% if x[3] %}{{ x[3] }}{% else %}{% assign p = x[1] %}{% include baht.html n=p %}{% endif %}</b></li>
+    {%- endfor %}
+    </ul></div>
+  {%- endfor %}
+  </div>
+{%- endfor %}
+  </div>

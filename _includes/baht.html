@@ -1,0 +1,1 @@
+{%- assign baht_k = include.n | divided_by: 1000 -%}{%- assign baht_r = include.n | modulo: 1000 -%}{%- if baht_k > 0 -%}{{ baht_k }},{% if baht_r < 10 %}00{% elsif baht_r < 100 %}0{% endif %}{{ baht_r }}{%- else -%}{{ baht_r }}{%- endif -%}

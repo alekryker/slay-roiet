@@ -1,0 +1,1 @@
+{%- assign s = site.data.shop -%}{{ include.t | replace: "[music]", s.music | replace: "[address]", s.address | replace: "[hours]", s.hours | replace: "[daysAhead]", s.booking.daysAhead | replace: "[maxPeople]", s.booking.maxPeople | replace: "[closeAt]", s.booking.closeAt | replace: "[holdUntil]", s.booking.holdUntil | replace: "[holdUntilFriSat]", s.booking.holdUntilFriSat }}

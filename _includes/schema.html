@@ -1,0 +1,14 @@
+{%- assign s = site.data.shop -%}{%- assign u = "https://alekryker.github.io/slay-roiet/" -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"BarOrPub","@id":"{{ u }}#bar","name":"SLAY ROIET","alternateName":["SLAYROIET","SLAY ROI-ET","SLAY ร้อยเอ็ด"],
+"description":{{ page.description | jsonify }},"url":"{{ u }}","image":"{{ u }}assets/img/share.jpg","logo":"{{ u }}assets/img/icon.svg",
+"address":{"@type":"PostalAddress","streetAddress":"323/6","addressLocality":"อำเภอเมืองร้อยเอ็ด","addressRegion":"ร้อยเอ็ด","postalCode":"45000","addressCountry":"TH"},
+"hasMap":{{ s.map | jsonify }},"hasMenu":"{{ u }}#menu","acceptsReservations":"{{ u }}#booking","currenciesAccepted":"THB",
+{% if s.phone != "" %}"telephone":{{ s.phone | jsonify }},{% endif %}
+{% if s.closes != "" %}"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":{{ s.openDays | jsonify }},"opens":{{ s.opens | jsonify }},"closes":{{ s.closes | jsonify }}}],{% endif %}
+"sameAs":[{{ s.instagram | jsonify }},{{ s.facebook | jsonify }},{{ s.tiktok | jsonify }},{{ s.line | jsonify }}]},
+{"@type":"WebSite","@id":"{{ u }}#site","url":"{{ u }}","name":"SLAY ROIET","alternateName":"SLAYROIET","inLanguage":"th","publisher":{"@id":"{{ u }}#bar"}},
+{"@type":"FAQPage","@id":"{{ u }}#faqpage","about":{"@id":"{{ u }}#bar"},"mainEntity":[{% for f in site.data.faq %}{% capture a %}{% include fill.html t=f.a %}{% endcapture %}{"@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ a | strip | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+]}
+</script>
